@@ -1,0 +1,8 @@
+/**
+ * Minified by jsDelivr using Terser v5.39.0.
+ * Original file: /gh/leo-mattar/dria-ventures@master/scripts/draggableMarquee.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+document.addEventListener("DOMContentLoaded",(function(){const e=document.querySelector(".c-drag-marquee-list");let t=0,n=!1,o=0,d=0,i=!1;const a=[...e.children];function s(){const t=window.getComputedStyle(e),n=parseInt(t.gap)||0;return a.reduce(((e,t)=>e+t.offsetWidth+n),-n)}a.forEach((t=>{e.appendChild(t.cloneNode(!0))}));let r=s();function c(){let o=t;n?o+=d:(o-=.5,t=o),o<=-r?(o+=r,t+=r):o>=0&&(o-=r,t-=r),e.style.transform=`translateX(${o}px)`,requestAnimationFrame(c)}function u(e){n=!0,o=e,i=!1}function l(e){n&&(d=e-o,Math.abs(d)>3&&(i=!0))}function m(){n&&(t+=d,d=0,n=!1)}e.parentElement.addEventListener("mousedown",(e=>u(e.clientX))),window.addEventListener("mousemove",(e=>l(e.clientX))),window.addEventListener("mouseup",m),e.parentElement.addEventListener("touchstart",(e=>u(e.touches[0].clientX)),{passive:!0}),window.addEventListener("touchmove",(e=>l(e.touches[0].clientX)),{passive:!0}),window.addEventListener("touchend",m),e.addEventListener("click",(e=>{i&&(e.preventDefault(),e.stopPropagation())}),!0),window.addEventListener("load",(()=>{r=s(),c()}))}));
+//# sourceMappingURL=/sm/9ea472a87876564dd2139f06b5c407814128dce4151d4672c9a7a15b47f1470b.map
